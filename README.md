@@ -1,0 +1,15 @@
+# Adesh Khole: Portfolio
+
+Source of https://adeshkhole.github.io
+
+Plain HTML, CSS and JavaScript. No build step and no libraries.
+
+## Edit
+
+- **Add a project:** copy one `<article class="card">` block in `index.html`. `data-cat` decides which filter buttons show it. The project count updates by itself.
+- **Change colours:** edit the `:root` block at the top of `assets/style.css`.
+- **Change the animation:** the star field and galaxy are in `assets/main.js`.
+
+## Publish
+
+Push to `main`. GitHub Pages updates the site automatically.
