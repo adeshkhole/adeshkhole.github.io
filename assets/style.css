@@ -94,6 +94,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @keyframes pulse { 70% { box-shadow: 0 0 0 9px rgba(74, 222, 128, 0); } 100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); } }
 h1 { margin: 22px 0 18px; font-family: var(--display); font-weight: 800; font-size: clamp(3rem, 7.6vw, 6.4rem); line-height: 1; letter-spacing: -.035em; text-transform: uppercase; }
 h1 span { display: block; }
+h1 { position: relative; }
+h1 canvas { position: absolute; left: -30px; top: -30px; pointer-events: none; }
+h1.art span { color: transparent; background: none; text-shadow: none; animation: none; }
 h1 .first { text-shadow: 0 0 40px rgba(139, 108, 255, .45); }
 .grad { background: linear-gradient(100deg, #b4a0ff 0%, var(--cyan) 35%, var(--pink) 68%, #b4a0ff 100%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 9s linear infinite; }
 @keyframes shimmer { to { background-position: -220% 0; } }
@@ -293,6 +296,8 @@ footer a:hover { color: var(--ink); }
 }
 
 @media print {
+  h1 canvas { display: none; }
+  h1.art span { color: #000; }
   #sky, .nebula, #progress, .nav, .hero-visual, .scroll-cue { display: none !important; }
   .js .reveal { opacity: 1 !important; translate: 0 0 !important; }
 }
