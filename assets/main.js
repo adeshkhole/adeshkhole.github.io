@@ -89,158 +89,17 @@
     skyCtx.globalAlpha = 1;
   }
 
-  /* ---------- 3D spiral galaxy with orbiting tech ---------- */
-  const galaxy = document.getElementById('galaxy');
-  const gtx = galaxy.getContext('2d');
-  const satellites = ['TypeScript', 'React', 'Java', 'Python', 'PostgreSQL', 'Docker'];
-  const palette = ['#fff1d0', '#b69bff', '#7c6bff', '#38e1ff', '#ff6fb5'];
-  let particles = [];
-  let gw = 0;
-  let gh = 0;
-
-  // Pre-rendered glow dots are far cheaper than a gradient per particle.
-  const sprites = palette.map((color) => {
-    const c = document.createElement('canvas');
-    c.width = c.height = 32;
-    const x = c.getContext('2d');
-    const g = x.createRadialGradient(16, 16, 0, 16, 16, 16);
-    g.addColorStop(0, '#ffffff');
-    g.addColorStop(0.18, color);
-    g.addColorStop(0.45, color + '55');
-    g.addColorStop(1, color + '00');
-    x.fillStyle = g;
-    x.fillRect(0, 0, 32, 32);
-    return c;
-  });
-
-  function buildGalaxy(count) {
-    const arms = 4;
-    const scatter = (r) => (Math.random() < 0.5 ? -1 : 1) * Math.random() ** 3 * 0.3 * (0.35 + r);
-    particles = Array.from({ length: count }, (_, i) => {
-      const r = Math.random() ** 0.8;
-      const angle = ((i % arms) / arms) * Math.PI * 2 + r * 4.3;
-      let tone = r < 0.18 ? 0 : r < 0.42 ? 1 : r < 0.68 ? 2 : 3;
-      if (Math.random() < 0.09) tone = 4;
-      return {
-        x: Math.cos(angle) * r + scatter(r),
-        y: scatter(r) * 0.32,
-        z: Math.sin(angle) * r + scatter(r),
-        size: Math.random() ** 2 * 7 + 2.2,
-        tone,
-      };
-    });
-  }
-
-  function sizeGalaxy() {
-    const rect = galaxy.getBoundingClientRect();
-    gw = rect.width;
-    gh = rect.height;
-    galaxy.width = gw * dpr;
-    galaxy.height = gh * dpr;
-    gtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    buildGalaxy(gw < 500 ? 1100 : 2200);
-  }
-
-  function project(x, y, z, spin, tilt, radius) {
-    const cosS = Math.cos(spin);
-    const sinS = Math.sin(spin);
-    const rx = x * cosS - z * sinS;
-    const rz = x * sinS + z * cosS;
-    const ry = y * Math.cos(tilt) - rz * Math.sin(tilt);
-    const depth = y * Math.sin(tilt) + rz * Math.cos(tilt);
-    const scale = 3.2 / (3.2 - depth);
-    return { x: gw / 2 + rx * radius * scale, y: gh / 2 + ry * radius * scale, scale, depth };
-  }
-
-  function drawGalaxy(now) {
-    const t = reduceMotion ? 0 : now / 1000;
-    const radius = Math.min(gw * 0.355, gh * 0.5);
-    const tilt = -0.62 + pointer.y * 0.14;
-    const spin = t * 0.09 + pointer.x * 0.35;
-    const intro = reduceMotion ? 1 : Math.min(1, (now - started) / 1800);
-    const grow = 1 - (1 - intro) ** 3;
-
-    gtx.clearRect(0, 0, gw, gh);
-    gtx.globalCompositeOperation = 'lighter';
-
-    const core = gtx.createRadialGradient(gw / 2, gh / 2, 0, gw / 2, gh / 2, radius * 0.6);
-    core.addColorStop(0, 'rgba(255,236,200,0.55)');
-    core.addColorStop(0.25, 'rgba(150,120,255,0.24)');
-    core.addColorStop(1, 'rgba(90,70,220,0)');
-    gtx.fillStyle = core;
-    gtx.fillRect(0, 0, gw, gh);
-
-    for (const p of particles) {
-      const q = project(p.x * grow, p.y * grow, p.z * grow, spin, tilt, radius);
-      const s = p.size * q.scale;
-      gtx.globalAlpha = Math.max(0.15, Math.min(1, 0.62 + q.depth * 0.4));
-      gtx.drawImage(sprites[p.tone], q.x - s / 2, q.y - s / 2, s, s);
-    }
-
-    gtx.globalCompositeOperation = 'source-over';
-    gtx.globalAlpha = 0.16;
-    gtx.strokeStyle = '#9fb4ff';
-    gtx.lineWidth = 1;
-    gtx.beginPath();
-    for (let i = 0; i <= 90; i++) {
-      const a = (i / 90) * Math.PI * 2;
-      const q = project(Math.cos(a) * 1.08, 0, Math.sin(a) * 1.08, 0, tilt, radius);
-      if (i === 0) gtx.moveTo(q.x, q.y);
-      else gtx.lineTo(q.x, q.y);
-    }
-    gtx.stroke();
-
-    const fontSize = gw < 500 ? 10.5 : 12;
-    gtx.font = `700 ${fontSize}px Manrope, "Segoe UI", sans-serif`;
-    gtx.textBaseline = 'middle';
-    const moons = satellites.map((name, i) => {
-      const a = (i / satellites.length) * Math.PI * 2 + t * 0.2;
-      return { name, ...project(Math.cos(a) * 1.08, 0, Math.sin(a) * 1.08, 0, tilt, radius) };
-    }).sort((a, b) => a.depth - b.depth);
-
-    for (const m of moons) {
-      const textWidth = gtx.measureText(m.name).width;
-      const w = textWidth + 30;
-      const h = fontSize + 14;
-      const x = Math.max(2, Math.min(gw - w - 2, m.x - w / 2));
-      const y = m.y - h / 2;
-      gtx.globalAlpha = Math.max(0.3, Math.min(1, 0.72 + m.depth * 0.45)) * grow;
-      gtx.fillStyle = 'rgba(14,17,40,0.92)';
-      gtx.strokeStyle = 'rgba(160,180,255,0.45)';
-      gtx.beginPath();
-      if (gtx.roundRect) gtx.roundRect(x, y, w, h, h / 2);
-      else gtx.rect(x, y, w, h);
-      gtx.fill();
-      gtx.stroke();
-      gtx.fillStyle = '#38e1ff';
-      gtx.beginPath();
-      gtx.arc(x + 12, y + h / 2, 3.2, 0, Math.PI * 2);
-      gtx.fill();
-      gtx.fillStyle = '#eef1ff';
-      gtx.fillText(m.name, x + 20, y + h / 2 + 0.5);
-    }
-    gtx.globalAlpha = 1;
-  }
-
-  /* ---------- Animation loop ---------- */
-  let heroVisible = true;
-  new IntersectionObserver(([entry]) => { heroVisible = entry.isIntersecting; }).observe(galaxy);
-
+  /* ---------- Animation loop (the hero scene lives in universe.js) ---------- */
   function frame(now) {
     pointer.x += (pointer.tx - pointer.x) * 0.05;
     pointer.y += (pointer.ty - pointer.y) * 0.05;
     drawSky(now);
-    if (heroVisible) drawGalaxy(now);
     requestAnimationFrame(frame);
   }
 
   function resize() {
     sizeSky();
-    sizeGalaxy();
-    if (reduceMotion) {
-      drawSky(performance.now());
-      drawGalaxy(performance.now());
-    }
+    if (reduceMotion) drawSky(performance.now());
   }
 
   // Mobile browsers fire resize when the address bar slides, so only react to real width changes.
@@ -255,14 +114,6 @@
 
   resize();
   if (!reduceMotion) requestAnimationFrame(frame);
-
-  // Web fonts and layout shifts can change the hero size after first paint.
-  new ResizeObserver(() => {
-    const rect = galaxy.getBoundingClientRect();
-    if (Math.abs(rect.width - gw) < 3 && Math.abs(rect.height - gh) < 3) return;
-    sizeGalaxy();
-    if (reduceMotion) drawGalaxy(performance.now());
-  }).observe(galaxy);
 
   /* ---------- Typewriter headline ---------- */
   const rotator = document.getElementById('rotator');

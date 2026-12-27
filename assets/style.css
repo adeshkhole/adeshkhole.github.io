@@ -110,7 +110,8 @@ h1 .first { text-shadow: 0 0 40px rgba(139, 108, 255, .45); }
 .stats dd { font-family: var(--display); font-weight: 700; font-size: 1.9rem; line-height: 1.2; }
 .stats dt { font-size: .76rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
 .hero-visual { position: relative; align-self: stretch; min-height: 420px; }
-#galaxy { position: absolute; inset: 0; width: 100%; height: 100%; }
+#galaxy { position: absolute; inset: 0 0 32px; width: 100%; height: calc(100% - 32px); }
+.hint { position: absolute; left: 0; right: 0; bottom: 4px; padding: 0 16px; text-align: center; font-size: .74rem; color: var(--faint); pointer-events: none; }
 .scroll-cue { position: absolute; left: 50%; bottom: 22px; width: 24px; height: 38px; margin-left: -12px; border: 1.5px solid var(--line); border-radius: 14px; }
 .scroll-cue span { position: absolute; left: 50%; top: 7px; width: 3px; height: 8px; margin-left: -1.5px; border-radius: 3px; background: var(--cyan); animation: cue 1.8s ease-in-out infinite; }
 @keyframes cue { 0% { opacity: 0; transform: translateY(0); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(14px); } }
@@ -259,7 +260,7 @@ footer a:hover { color: var(--ink); }
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
   .hero { grid-template-columns: minmax(0, 1fr); align-content: start; padding: 92px 0 80px; gap: 0; }
-  .hero-visual { order: -1; min-height: 0; height: clamp(240px, 46vw, 400px); margin: 0 -20px 6px; }
+  .hero-visual { order: -1; min-height: 0; height: clamp(290px, 62vw, 430px); margin: 0 -20px 10px; }
   .pillars { grid-template-columns: 1fr; }
   .log, .flow { grid-template-columns: minmax(0, 1fr); }
   .flagship { grid-template-columns: minmax(0, 1fr); }
