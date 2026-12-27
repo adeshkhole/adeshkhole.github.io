@@ -10,6 +10,10 @@ Plain HTML, CSS and JavaScript. No build step and no libraries.
 - **Change colours:** edit the `:root` block at the top of `assets/style.css`.
 - **Change the animation:** the star field and galaxy are in `assets/main.js`.
 
+## Resume
+
+Edit `resume.html`, open it in a browser, choose Print, then Save as PDF, and replace `assets/Adesh-Khole-Resume.pdf`.
+
 ## Publish
 
 Push to `main`. GitHub Pages updates the site automatically.

@@ -126,6 +126,25 @@ h3 { font-family: var(--display); font-weight: 500; font-size: 1.08rem; line-hei
 .pillar svg { width: 38px; height: 38px; margin-bottom: 18px; fill: none; stroke: var(--cyan); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 8px rgba(56, 225, 255, .7)); }
 .pillar p { color: var(--muted); margin-top: 8px; font-size: .95rem; }
 
+/* ---------- Experience ---------- */
+.log { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; }
+.log-card { padding: 30px; border-radius: var(--radius); border: 1px solid var(--line); border-top: 2px solid var(--c1); background: linear-gradient(170deg, rgba(255, 255, 255, .065), rgba(255, 255, 255, .012)); }
+.log-card h3 { margin: 16px 0 4px; font-size: 1.2rem; }
+.log-where { color: var(--c1); font-weight: 700; }
+.log-card p:not(.log-where) { color: var(--muted); margin-top: 10px; }
+
+/* ---------- AI agents and automation ---------- */
+.flows { display: grid; gap: 20px; }
+.flow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 30px; align-items: center; padding: 30px; border-radius: var(--radius); border: 1px solid var(--line); background: linear-gradient(170deg, rgba(20, 23, 48, .86), rgba(8, 10, 23, .82)); }
+.flow p { color: var(--muted); font-size: .95rem; margin-top: 8px; }
+.steps { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.steps::before { content: ""; position: absolute; left: 12.5%; right: 12.5%; top: 11px; height: 2px; background: linear-gradient(90deg, transparent, var(--c1), transparent) 0 0 / 50% 100% repeat-x, rgba(255, 255, 255, .12); animation: travel 2.4s linear infinite; }
+@keyframes travel { to { background-position: 200% 0; } }
+.steps li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; font-size: .8rem; font-weight: 700; line-height: 1.35; }
+.steps li::before { content: ""; width: 24px; height: 24px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, var(--c1) 55%, #10132b); box-shadow: 0 0 18px -2px var(--c1); }
+.flows-note { margin-top: 18px; color: var(--faint); font-size: .9rem; }
+.flows-note a { color: var(--cyan); }
+
 /* ---------- Flagship ---------- */
 .flagship {
   position: relative; display: grid; grid-template-columns: 1.1fr .9fr; gap: 30px; align-items: center;
@@ -239,11 +258,12 @@ footer a:hover { color: var(--ink); }
   .hero { grid-template-columns: minmax(0, 1fr); align-content: start; padding: 92px 0 80px; gap: 0; }
   .hero-visual { order: -1; min-height: 0; height: clamp(240px, 46vw, 400px); margin: 0 -20px 6px; }
   .pillars { grid-template-columns: 1fr; }
+  .log, .flow { grid-template-columns: minmax(0, 1fr); }
   .flagship { grid-template-columns: minmax(0, 1fr); }
   .orbits { max-width: 340px; margin-top: 10px; }
 }
 
-@media (max-width: 820px) {
+@media (max-width: 900px) {
   .menu-btn { display: block; }
   .nav { border-radius: 28px; }
   #menu { display: none; position: absolute; left: 0; right: 0; top: calc(100% + 8px); flex-direction: column; align-items: stretch; padding: 10px; border: 1px solid var(--line); border-radius: 22px; background: #090b1a; }
@@ -257,7 +277,8 @@ footer a:hover { color: var(--ink); }
   .cta .btn { flex: 1 1 100%; }
   .stats { gap: 12px 26px; }
   .stats dd { font-size: 1.5rem; }
-  .card, .pillar, .const { padding: 22px; }
+  .card, .pillar, .const, .log-card, .flow { padding: 22px; }
+  .steps li { font-size: .72rem; }
   .timeline::before { left: 62px; }
   .timeline li { grid-template-columns: 46px 1fr; gap: 40px; }
   .timeline li::before { left: 56px; }

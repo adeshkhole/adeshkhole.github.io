@@ -266,7 +266,7 @@
 
   /* ---------- Typewriter headline ---------- */
   const rotator = document.getElementById('rotator');
-  const phrases = ['ERP & CRM platforms', 'SaaS products', 'AI agents', 'market tools', 'fast websites'];
+  const phrases = ['AI agents', 'business automation', 'ERP & CRM platforms', 'SaaS products', 'fast websites'];
   if (!reduceMotion) {
     let index = 0;
     let length = phrases[0].length;
